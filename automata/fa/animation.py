@@ -317,7 +317,7 @@ class _NFAAnimation(manim.Scene):
             states_queue = deque(current_states)
             while states_queue:
                 state = states_queue.popleft()
-                if next_states := self.nfa.transitions[state].get(""):
+                if next_states := self.nfa.transitions.get(state, {}).get(""):
                     for next_state in next_states:
                         if next_state not in current_states:
                             current_states.add(next_state)
@@ -340,7 +340,9 @@ class _NFAAnimation(manim.Scene):
                 (current_state, next_state)
                 for current_state in current_states
                 if (
-                    next_states := self.nfa.transitions[current_state].get(input_symbol)
+                    next_states := self.nfa.transitions.get(current_state, {}).get(
+                        input_symbol
+                    )
                 )
                 for next_state in next_states
             )
